@@ -1,0 +1,34 @@
+Welcome to the vue-saas-kit wiki!
+
+
+### App.vue
+
+```vue
+<template>
+<div class="vsk-wrapper">
+  <admin-layout :user="user" :menu="menu">
+    <router-view/>
+  </admin-layout>
+  </div>
+</template>
+```
+
+
+```vue
+<script setup lang="ts">
+
+const user = ref<UserProfile>({
+  name: 'Eugenia Vitinschii',
+  role: 'Admin',
+  avatar: 'https://api.dicebear.com/10.x/bottts/svg?seed=Alice'
+})
+
+const menu = ref<MenuItem[]>([
+  { id: '1', label: 'Dashboard', to: '/' },
+  { id: '2', label: 'Products', to: '/products', badge: '128' },
+  { id: '3', label: 'Orders', to: '/orders', badge: '5' },
+  { id: '4', label: 'Customers', to: '/customers' },
+  { id: '5', label: 'Settings', to: '/settings', badge: 'NEW' }
+])
+</script>
+```
